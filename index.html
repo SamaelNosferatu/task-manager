@@ -32,6 +32,20 @@
             color: darkgreen;
             background: blueviolet;
         }
+        form {
+            display:  none;
+            text-align: center;
+        }
+        input {
+            font-size: 14px;
+            border: 2px solid silver;
+            border-radius: 5px;
+
+        }
+        input:focus {
+            border-color: darkred;
+        }
+
     </style>
 </head>
 <body>
@@ -40,6 +54,29 @@
     <img src="free-icon-shops-273177.png" alt="Shop">
     <p>Lorem ipsum</p>
     <button id="buy">Купить</button>
+
+</div>
+<div>
+    <form id="form">
+        <label for="user_name"></label><input type="text" placeholder="Имя" id="user_name">
+        <label for="user_email"></label><input type="text" placeholder="Email" id="user_email">
+        <label for="user_phone"></label><input type="text" placeholder="Телефон" id="user_phone">
+        <button id="order">Оформить</button>
+    </form>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+        let tg = window.Telegram.WebApp;
+        let buy = document.getElementById("buy");
+        let order = document.getElementById(("order"))
+        buy.addEventListener("click", () =>{
+            document.getElementById("main").style.display = "none";
+            document.getElementById("form").style.display = "block";
+            document.getElementById("user_name").value = tg.initDataUnsafe.user.first_name + " " + tg.initDataUnsafe.user.last_name;
+        })
+        order.addEventListener("click", () => {
+            tg.close();
+        })
+    </script>
 </div>
 </body>
 </html>
