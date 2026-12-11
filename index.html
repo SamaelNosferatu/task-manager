@@ -14,12 +14,13 @@
             font-weight: bold;
             color: darkblue;
             background: #131313;
+            width: 100%;
         }
-        div {
-            margin: 10px;
+        .main {
+
             color: honeydew;
             width: 100%;
-            padding: 20px;
+
             text-align: center;
             background: #131313;
             align-self: center;
@@ -51,18 +52,22 @@
         input:focus {
             border-color: darkred;
         }
+        .hide {
+         width: 100%;
+            align-self: center;
+        }
 
     </style>
 </head>
 <body>
-<div id="main">
+<div id="main" class="main">
     <h1>Онлайн магазин</h1>
     <img src="free-icon-shops-273177.png" alt="Shop">
     <p>Это учебный проект, не более... </p>
     <button id="buy">Купить</button>
 
-</div>
-<div>
+</div >
+<div class="hide">
     <h1>Оформление покупки</h1>
     <form id="form">
         <label for="user_name"></label><input type="text" placeholder="Имя" id="user_name">
